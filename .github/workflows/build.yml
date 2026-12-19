@@ -26,6 +26,20 @@ jobs:
       - name: Quellcode entpacken
         run: unzip -o NutriDiet_4_Kamera_Quellcode.zip
 
+      - name: Kotlin Konflikt beheben
+        working-directory: NutriDiet
+        run: |
+          cat >> app/build.gradle <<'EOF'
+
+          configurations.configureEach {
+              resolutionStrategy {
+                  force 'org.jetbrains.kotlin:kotlin-stdlib:1.8.22'
+                  force 'org.jetbrains.kotlin:kotlin-stdlib-jdk7:1.8.22'
+                  force 'org.jetbrains.kotlin:kotlin-stdlib-jdk8:1.8.22'
+              }
+          }
+          EOF
+
       - name: APK erstellen
         working-directory: NutriDiet
         run: gradle assembleDebug
@@ -34,3 +48,4 @@ jobs:
         with:
           name: NutriDiet-4-Kamera
           path: NutriDiet/app/build/outputs/apk/debug/*.apk
+          if-no-files-found: error
